@@ -10,6 +10,7 @@ use App\Http\Controllers\TipoUsuario;
 use App\Http\Controllers\TransaccionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FileUploadController;
+use App\Http\Controllers\Api\PublicacionController;
 use App\Models\Tipo_Usuario;
 use App\Models\Advertisement;
 use Illuminate\Support\Facades\Log;

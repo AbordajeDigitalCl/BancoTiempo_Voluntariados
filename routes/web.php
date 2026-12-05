@@ -9,13 +9,14 @@ use App\Http\Controllers\TestControllerMarcelo;
 use App\Http\Controllers\FileUploadController;
 use App\Http\Controllers\AdvertisementController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Api\PublicacionController;
 
 Route::get('/', function () {
     if (auth()->check()) {
         return redirect()->route('dashboard');
     }
 
-    return Inertia::render('Welcome', [
+    return Inertia::render('welcome', [
         'laravelVersion' => app()->version(),
         'phpVersion' => PHP_VERSION,
     ]);
@@ -99,13 +100,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return Inertia::render('MenuHeader');
     })->middleware(['auth', 'verified'])->name('menuheader');
 
-    Route::get('/Administrar-Usuarios', [\App\Http\Controllers\UserAdminController::class, 'administrarUsuarios'])
+    Route::get('/Administrar-Usuarios', [\App\Http\Controllers\AdminUsuariosController::class, 'administrarUsuarios'])
         ->middleware(['auth', 'verified'])->name('administrar-usuarios');
 
     Route::post('/administrar-usuarios/crear-conversacion', [\App\Http\Controllers\ConversacionController::class, 'crearOBuscarConversacion'])
         ->middleware(['auth', 'verified']);
 
-    Route::delete('/administrar-usuarios/eliminar-usuario', [\App\Http\Controllers\UserAdminController::class, 'eliminarUsuario'])
+    Route::delete('/administrar-usuarios/eliminar-usuario', [\App\Http\Controllers\AdminUsuariosController::class, 'eliminarUsuario'])
         ->middleware(['auth', 'verified']);
 
     Route::get('/Editar-Publicacion', function () {

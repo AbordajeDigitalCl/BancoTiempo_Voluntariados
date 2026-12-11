@@ -240,6 +240,9 @@ return new class extends Migration
                 AND (
                     p.status = 'active'
                 )
+                AND (
+                    p.visible = 1
+                )
                 HAVING
                     p_distance = 'Cualquiera'
                     OR distancia_km <= CAST(p_distance AS DECIMAL(10,2))

@@ -108,11 +108,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::delete('/administrar-usuarios/eliminar-usuario', [\App\Http\Controllers\AdminUsuariosController::class, 'eliminarUsuario'])
         ->middleware(['auth', 'verified']);
-
+/*
     Route::get('/Editar-Publicacion', function () {
         return Inertia::render('SeleccionarPublicacionEditarCRIS');
     })->middleware(['auth', 'verified'])->name('editar-publicacion');
-
+*/
     Route::get('/Editar-Publicacion/{id}', [\App\Http\Controllers\AdvertisementController::class, 'editarPublicacion'])
         ->middleware(['auth', 'verified'])->name('editar-publicacion-detalle');
 /*

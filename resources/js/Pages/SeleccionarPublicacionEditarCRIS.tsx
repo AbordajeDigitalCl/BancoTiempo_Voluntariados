@@ -1,3 +1,4 @@
+/*
 import { useState, useEffect } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { PageProps } from '@/types';
@@ -116,3 +117,4 @@ const [filtroOrden, setFiltroOrden] = useState<'popular' | 'reciente' | 'precioM
         </AuthenticatedLayout>
     );
 }
+*/

@@ -1,3 +1,4 @@
+/*
 import { useState, useEffect } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { PageProps } from '@/types';
@@ -143,3 +144,4 @@ export default function VerPerfilAdmin({ auth, usuarioId }: PageProps & { usuari
     </AuthenticatedLayout>
   );
 }
+*/

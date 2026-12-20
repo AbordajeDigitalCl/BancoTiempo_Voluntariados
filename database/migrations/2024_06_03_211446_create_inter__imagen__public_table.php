@@ -18,7 +18,7 @@ return new class extends Migration{
     }
 
     public function down(): void{
-        Schema::dropIfExists("inter__imagen_public");
+        Schema::dropIfExists("inter__imagen__public");
     }
 
 };

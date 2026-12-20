@@ -1,8 +1,10 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -11,7 +13,6 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //CP y Identificacion, ¿Qué son?
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
@@ -27,34 +28,39 @@ return new class extends Migration
             $table->rememberToken();
             $table->timestamps();
         });
-       DB::unprepared("DROP FUNCTION IF EXISTS calcular_distancia;");
+
+        // Función para calcular la distancia geográfica en kilómetros.
         DB::unprepared("
-       CREATE FUNCTION IF NOT EXISTS calcular_distancia(
-    p_lat    DECIMAL(10,8),
-    p_lng    DECIMAL(11,8),
-    loc_lat  DECIMAL(10,8),
-    loc_lng  DECIMAL(11,8)
-)
-RETURNS DECIMAL(10,2)
-DETERMINISTIC
-BEGIN
-    DECLARE distancia DECIMAL(10,2);
+            DROP FUNCTION IF EXISTS calcular_distancia;
+        ");
 
-    SET distancia = (
-        6371 * ACOS(
-            LEAST(1.0, GREATEST(-1.0,
-                COS(RADIANS(p_lat))
-                * COS(RADIANS(loc_lat))
-                * COS(RADIANS(loc_lng) - RADIANS(p_lng))
-                + SIN(RADIANS(p_lat))
-                * SIN(RADIANS(loc_lat))
-            ))
-        )
-    );
+        DB::unprepared("
+            CREATE FUNCTION calcular_distancia(
+                p_lat DECIMAL(10,8),
+                p_lng DECIMAL(11,8),
+                loc_lat DECIMAL(10,8),
+                loc_lng DECIMAL(11,8)
+            )
+            RETURNS DECIMAL(10,2)
+            DETERMINISTIC
+            BEGIN
+                DECLARE distancia DECIMAL(10,2);
 
-    RETURN distancia;
-END
- ");
+                SET distancia = (
+                    6371 * ACOS(
+                        LEAST(1.0, GREATEST(-1.0,
+                            COS(RADIANS(p_lat))
+                            * COS(RADIANS(loc_lat))
+                            * COS(RADIANS(loc_lng) - RADIANS(p_lng))
+                            + SIN(RADIANS(p_lat))
+                            * SIN(RADIANS(loc_lat))
+                        ))
+                    )
+                );
+
+                RETURN distancia;
+            END
+        ");
     }
 
     /**
@@ -62,7 +68,10 @@ END
      */
     public function down(): void
     {
-        DB::unprepared("DROP FUNCTION IF EXISTS calcular_distancia;");
+        DB::unprepared("
+            DROP FUNCTION IF EXISTS calcular_distancia;
+        ");
+
         Schema::dropIfExists('users');
     }
 };

@@ -399,9 +399,10 @@ return new class extends Migration
         DB::unprepared("DROP PROCEDURE IF EXISTS obtener_publicaciones_cercanas_filtradas_paginadas;");
         DB::unprepared("DROP PROCEDURE IF EXISTS contar_publicaciones_cercanas_filtradas");
         DB::unprepared("DROP PROCEDURE IF EXISTS obtener_publicaciones_cercanas_filtradas_paginadas_img;");
-        Schema::dropIfExists('publicacions');
+
         Schema::table('publicacions', function(Blueprint $table) {
             $table->dropIndex('idx_publicacions_usuario_created');
         });
+	Schema::dropIfExists('publicacions');
     }
 };

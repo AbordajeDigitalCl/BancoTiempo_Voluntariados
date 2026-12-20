@@ -27,7 +27,7 @@ return new class extends Migration
             $table->rememberToken();
             $table->timestamps();
         });
-       DB::unprepared("DROP PROCEDURE IF EXISTS calcular_distancia;");
+       DB::unprepared("DROP FUNCTION IF EXISTS calcular_distancia;");
         DB::unprepared("
        CREATE FUNCTION IF NOT EXISTS calcular_distancia(
     p_lat    DECIMAL(10,8),
@@ -62,7 +62,7 @@ END
      */
     public function down(): void
     {
-        DB::unprepared("DROP PROCEDURE IF EXISTS calcular_distancia;");
+        DB::unprepared("DROP FUNCTION IF EXISTS calcular_distancia;");
         Schema::dropIfExists('users');
     }
 };

@@ -43,6 +43,7 @@ return new class extends Migration
             )
             RETURNS DECIMAL(10,2)
             DETERMINISTIC
+	    NO SQL
             BEGIN
                 DECLARE distancia DECIMAL(10,2);
 

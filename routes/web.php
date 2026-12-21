@@ -16,7 +16,7 @@ Route::get('/', function () {
         return redirect()->route('dashboard');
     }
 
-    return Inertia::render('welcome', [
+    return Inertia::render('Welcome', [
         'laravelVersion' => app()->version(),
         'phpVersion' => PHP_VERSION,
     ]);

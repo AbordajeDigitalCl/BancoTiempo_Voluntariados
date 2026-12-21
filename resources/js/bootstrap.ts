@@ -31,20 +31,21 @@ window.Echo = new Echo({
     enabledTransports: ['ws', 'wss'],
 });
 */
+const reverbKey = import.meta.env.VITE_REVERB_APP_KEY;
 
+if(reverbKey){
+  const reverbHost = import.meta.env.VITE_REVERB_HOST || window.location.hostname;
+  const reverbPort = Number(import.meta.env.VITE_REVERB_PORT || 8080);
+  const reverbScheme = import.meta.env.VITE_REVERB_SCHEME || 'http';
 
-const reverbHost = import.meta.env.VITE_REVERB_HOST || window.location.hostname;
-const reverbPort = Number(import.meta.env.VITE_REVERB_PORT || 8080);
-const reverbScheme = import.meta.env.VITE_REVERB_SCHEME || 'http';
-
-window.Echo = new Echo({
-    broadcaster: 'reverb',
-    key: import.meta.env.VITE_REVERB_APP_KEY,
-    wsHost: reverbHost,
-    wsPort: Number(reverbPort ?? 80),
-    wssPort: Number(reverbPort ?? 443),
-    forceTLS: reverbScheme === 'https',
-    enabledTransports: ['ws', 'wss'],
-});
-
+  window.Echo = new Echo({
+      broadcaster: 'reverb',
+      key: import.meta.env.VITE_REVERB_APP_KEY,
+      wsHost: reverbHost,
+      wsPort: Number(reverbPort ?? 80),
+      wssPort: Number(reverbPort ?? 443),
+      forceTLS: reverbScheme === 'https',
+      enabledTransports: ['ws', 'wss'],
+  });
+}
 

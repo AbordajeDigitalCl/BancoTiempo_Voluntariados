@@ -42,6 +42,7 @@ return new class extends Migration
             $table->unsignedBigInteger('location_id')->nullable();
             $table->timestamps();
         });
+/*
         DB::unprepared("DROP PROCEDURE IF EXISTS obtener_publicaciones_cercanas;");
         DB::unprepared("
             CREATE PROCEDURE if NOT EXISTS obtener_publicaciones_cercanas(
@@ -63,11 +64,12 @@ return new class extends Migration
             ORDER BY distancia_km ASC;
             END
             ");
-
+*/
         /*
         * Se agregó este procedimiento a la base de datos para incluir los filtros de la consulta de
         * publicaciones.
         */
+/*
         DB::unprepared("DROP PROCEDURE IF EXISTS obtener_publicaciones_cercanas_filtradas;");
         DB::unprepared("
             CREATE PROCEDURE if NOT EXISTS obtener_publicaciones_cercanas_filtradas(
@@ -117,11 +119,12 @@ return new class extends Migration
                 CASE WHEN p_sort = 'oldest' THEN p.created_at END ASC;
             END
         ");
-
++/
         /**
          * Se agregó este SP para obtener datos de la taba publicacions, paginadas y filtradas
          * según los parámetros de búsqueda indicados.
          */
+/*
         DB::unprepared("DROP PROCEDURE IF EXISTS obtener_publicaciones_cercanas_filtradas_paginadas;");
         DB::unprepared("
             CREATE PROCEDURE if NOT EXISTS obtener_publicaciones_cercanas_filtradas_paginadas(
@@ -252,11 +255,12 @@ return new class extends Migration
                 LIMIT p_limit OFFSET p_offset;
             END
         ");
-
+*/
         /**
          * Se agregó este SP para tener el dato del total de las publicaciones filtradas
          * para motivos de paginación.
          */
+/*
         DB::unprepared("DROP PROCEDURE IF EXISTS contar_publicaciones_cercanas_filtradas;");
         DB::unprepared("
             CREATE PROCEDURE IF NOT EXISTS contar_publicaciones_cercanas_filtradas(
@@ -377,7 +381,7 @@ return new class extends Migration
                 LIMIT 1;
             END
         ");
-
+*/
         Schema::table('publicacions', function(Blueprint $table) {
             $table->index(
                 ['id_usuario', 'created_at'],
@@ -392,6 +396,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+/*
         DB::unprepared("DROP PROCEDURE IF EXISTS obtener_publicaciones_cercanas;");
         DB::unprepared("DROP PROCEDURE IF EXISTS obtener_publicaciones_cercanas_filtradas;");
         DB::unprepared("DROP PROCEDURE IF EXISTS obtener_publicaciones_perfil_por_usuario_id;");
@@ -399,7 +404,7 @@ return new class extends Migration
         DB::unprepared("DROP PROCEDURE IF EXISTS obtener_publicaciones_cercanas_filtradas_paginadas;");
         DB::unprepared("DROP PROCEDURE IF EXISTS contar_publicaciones_cercanas_filtradas");
         DB::unprepared("DROP PROCEDURE IF EXISTS obtener_publicaciones_cercanas_filtradas_paginadas_img;");
-
+*/
         Schema::table('publicacions', function(Blueprint $table) {
             $table->dropIndex('idx_publicacions_usuario_created');
         });

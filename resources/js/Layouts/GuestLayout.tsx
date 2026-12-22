@@ -18,7 +18,7 @@ export default function Guest({ children }: PropsWithChildren) {
       <footer className="w-full mt-auto border-t border-gray-200 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-center">
           <img
-            src="/assets/footer-logo.png"
+            src="/Assets/footer-logo.png"
             alt="Footer logo"
             className="h-12 w-12 object-contain opacity-90"
             loading="lazy"

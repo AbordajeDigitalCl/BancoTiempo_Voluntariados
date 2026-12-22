@@ -162,7 +162,7 @@ export default function Welcome({
                 className="flex items-center justify-center gap-3 group transition-all duration-300"
               >
                 <img
-                  src="/assets/footer-logo.png"
+                  src="/Assets/footer-logo.png"
                   alt="Abordaje Digital"
                   className="h-8 w-8 object-contain transition-all duration-300 group-hover:scale-110"
                 />
